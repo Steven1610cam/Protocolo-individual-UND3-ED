@@ -2,4 +2,5 @@ modelos\StackManual.class
 principal\SimuladorDeVentasNativo.class
 modelos\QueueManual.class
 modelos\Venta.class
+principal\ComparacionVersiones.class
 principal\SimuladorDeVentas.class
