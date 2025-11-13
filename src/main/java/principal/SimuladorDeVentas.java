@@ -1,5 +1,9 @@
 package principal;
 
+/**
+ *
+ * @author STEVEN AF
+ */
 import modelos.Venta;
 import modelos.StackManual;
 import modelos.QueueManual;
