@@ -35,9 +35,20 @@ public class SimuladorDeVentas {
     public static void main(String[] args) {
         ejecutar();
         // test
-        System.out.println("\n--- test clase Venta ---");
-        modelos.Venta v1 = new modelos.Venta("Suero", 3, 3 * 2500);
-        System.out.println(v1);
+        System.out.println("\n--- test pila manual ---");
+        modelos.StackManual<String> pila = new modelos.StackManual<>(5);
+
+        pila.push("Primera venta");
+        pila.push("Segunda venta");
+        pila.push("Tercera venta");
+
+        System.out.println("Elemento en el tope: " + pila.peek());
+        System.out.println("Tamaño actual: " + pila.size());
+
+        System.out.println("Sacando elementos (LIFO):");
+        while (!pila.isEmpty()) {
+            System.out.println(pila.pop());
+        }
     }
 }
 
