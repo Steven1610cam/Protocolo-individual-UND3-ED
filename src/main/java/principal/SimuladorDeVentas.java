@@ -34,6 +34,10 @@ public class SimuladorDeVentas {
 
     public static void main(String[] args) {
         ejecutar();
+        // test
+        System.out.println("\n--- test clase Venta ---");
+        modelos.Venta v1 = new modelos.Venta("Suero", 3, 3 * 2500);
+        System.out.println(v1);
     }
 }
 
