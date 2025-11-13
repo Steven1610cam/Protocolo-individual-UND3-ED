@@ -1,3 +1,4 @@
 modelos\StackManual.class
+modelos\QueueManual.class
 modelos\Venta.class
 principal\SimuladorDeVentas.class

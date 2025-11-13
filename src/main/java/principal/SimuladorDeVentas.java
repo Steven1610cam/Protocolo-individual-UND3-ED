@@ -35,19 +35,19 @@ public class SimuladorDeVentas {
     public static void main(String[] args) {
         ejecutar();
         // test
-        System.out.println("\n--- test pila manual ---");
-        modelos.StackManual<String> pila = new modelos.StackManual<>(5);
+        System.out.println("\n--- test cola ---");
+        modelos.QueueManual<String> cola = new modelos.QueueManual<>(5);
 
-        pila.push("Primera venta");
-        pila.push("Segunda venta");
-        pila.push("Tercera venta");
+        cola.enqueue("Cliente 1");
+        cola.enqueue("Cliente 2");
+        cola.enqueue("Cliente 3");
 
-        System.out.println("Elemento en el tope: " + pila.peek());
-        System.out.println("Tamaño actual: " + pila.size());
+        System.out.println("Cliente al frente: " + cola.front());
+        System.out.println("Tamaño actual: " + cola.size());
 
-        System.out.println("Sacando elementos (LIFO):");
-        while (!pila.isEmpty()) {
-            System.out.println(pila.pop());
+        System.out.println("Atendiendo clientes (FIFO):");
+        while (!cola.isEmpty()) {
+            System.out.println("Atendido: " + cola.dequeue());
         }
     }
 }
