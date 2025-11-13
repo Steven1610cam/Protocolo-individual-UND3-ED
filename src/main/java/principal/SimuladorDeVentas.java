@@ -1,55 +1,61 @@
 package principal;
 
-/**
- *
- * @author STEVEN AF
- */
+import modelos.Venta;
+import modelos.StackManual;
+import modelos.QueueManual;
+
 public class SimuladorDeVentas {
+
     public static void ejecutar() {
         System.out.println("\n--- Proyecto: Simulador de Ventas ---");
 
-        // Productos
+        //Productos disponibles
         String[] productos = {"Bollo", "Suero", "Queso", "Yuca", "Chicha"};
         double[] precios = {1000, 2500, 25000, 2500, 1500};
         int[] cantidades = {10, 5, 2, 5, 12};
 
-        double totalGeneral = 0;
-        int indiceMasVendido = 0;
+        //Crear cola de clientes (FIFO)
+        QueueManual<String> colaClientes = new QueueManual<>(5);
+        colaClientes.enqueue("Cliente 1");
+        colaClientes.enqueue("Cliente 2");
+        colaClientes.enqueue("Cliente 3");
+        colaClientes.enqueue("Cliente 4");
 
-        System.out.println("\nVentas realizadas:\n");
-        for (int i = 0; i < productos.length; i++) {
-            double total = precios[i] * cantidades[i];
-            totalGeneral += total;
+        //Crear pila para el historial de ventas (LIFO)
+        StackManual<Venta> historialVentas = new StackManual<>(10);
 
-            if (cantidades[i] > cantidades[indiceMasVendido]) {
-                indiceMasVendido = i;
-            }
+        System.out.println("\n--- Atendiendo clientes ---");
 
-            System.out.printf("%-10s x%d  → $%.2f\n", productos[i], cantidades[i], total);
+        //Procesar la cola de clientes
+        while (!colaClientes.isEmpty()) {
+            String cliente = colaClientes.dequeue(); //Retira al primer cliente en turno
+            System.out.println("\nAtendiendo a: " + cliente);
+
+            //Seleccionar producto aleatorio
+            int indice = (int) (Math.random() * productos.length);
+            int cantidad = 1 + (int) (Math.random() * 3); //Cantidad aleatoria de 1 a 3
+
+            double total = precios[indice] * cantidad;
+
+            //Crear y guardar la venta en la pila
+            Venta venta = new Venta(productos[indice], cantidad, total);
+            historialVentas.push(venta); //Guarda la venta en el historial
+
+            System.out.println("Venta realizada: " + venta);
         }
 
-        System.out.println("\nTotal general de ventas: $" + totalGeneral);
-        System.out.println("Producto más vendido: " + productos[indiceMasVendido]);
+        System.out.println("\n--- Historial de ventas (última a primera) ---");
+
+        //Mostrar las ventas desde la última hacia la primera
+        while (!historialVentas.isEmpty()) {
+            Venta venta = historialVentas.pop(); //Retira la última venta
+            System.out.println(venta);
+        }
+
+        System.out.println("\nFin de la simulación de ventas.");
     }
 
     public static void main(String[] args) {
         ejecutar();
-        // test
-        System.out.println("\n--- test cola ---");
-        modelos.QueueManual<String> cola = new modelos.QueueManual<>(5);
-
-        cola.enqueue("Cliente 1");
-        cola.enqueue("Cliente 2");
-        cola.enqueue("Cliente 3");
-
-        System.out.println("Cliente al frente: " + cola.front());
-        System.out.println("Tamaño actual: " + cola.size());
-
-        System.out.println("Atendiendo clientes (FIFO):");
-        while (!cola.isEmpty()) {
-            System.out.println("Atendido: " + cola.dequeue());
-        }
     }
 }
-
-
